@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <include file="classpath:config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161031152746_added_entity_Review.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161101124943_added_entity_Item.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161104145538_added_entity_Client.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161104150512_added_entity_Source.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161104160103_added_entity_Image.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161122175622_added_entity_Category.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161128171324_added_entity_Sale.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161128214657_added_entity_Bookmark.xml" relativeToChangelogFile="false"/>
+
+    <include file="classpath:config/liquibase/changelog/20161129131158_added_entity_Shop.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161129131806_added_entity_Acquired_at.xml" relativeToChangelogFile="false"/>
+
+    <include file="classpath:config/liquibase/changelog/20161129132336_added_entity_Link.xml" relativeToChangelogFile="false"/>
+
+    <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="classpath:config/liquibase/changelog/20161031152746_added_entity_constraints_Review.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161104160103_added_entity_constraints_Image.xml"
+             relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161101124943_added_entity_constraints_Item.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161128214657_added_entity_constraints_Bookmark.xml" relativeToChangelogFile="false"/>
+
+    <include file="classpath:config/liquibase/changelog/20161129131806_added_entity_constraints_Acquired_at.xml" relativeToChangelogFile="false"/>
+
+    <include file="classpath:config/liquibase/changelog/20161129132336_added_entity_constraints_Link.xml" relativeToChangelogFile="false"/>
+
+    <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <include file="classpath:config/liquibase/changelog/20161121210747_added_trigger_Time.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161122154842_added_fullTextSearch.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161123002727_added_queries_Category.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161122213642_added_initial_objects.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161122195542_added_rating.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20161128214742_added_item_created_time.xml" relativeToChangelogFile="false"/>
+</databaseChangeLog>

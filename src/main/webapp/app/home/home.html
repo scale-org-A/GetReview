@@ -1,0 +1,142 @@
+<div ng-cloak ng-switch="vm.isAuthenticated()">
+    <!-- Start intro section -->
+    <section id="intro" class="section-intro">
+        <div class="overlay">
+            <div class="container">
+                <div class="main-text">
+                    <h1 class="intro-title">Welcome To <span style="color: #3498DB">GetReviews</span></h1>
+                    <p class="sub-title">Reviews to everything from cars to mobile phones and computers, from barbershops to universities, from movies to books - all in one place!</p>
+
+                    <!-- Start Search box -->
+                    <div class="row search-bar">
+                        <div class="advanced-search">
+                            <form class="search-form" method="get">
+                                <div class="col-md-9 col-sm-6 search-col">
+                                    <input class="form-control keyword" name="keyword" ng-model="keywords" value="" placeholder="Enter Keyword" type="text">
+                                    <i class="fa fa-search"></i>
+                                </div>
+                                <div class="col-md-3 col-sm-6 search-col">
+                                    <button class="btn btn-common btn-search btn-block" ng-click="search()"><strong>Search</strong></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- End Search box -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end intro section -->
+
+    <div class="wrapper">
+
+        <!-- Categories Homepage Section Start -->
+
+        <section id="categories-homepage">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h3 class="section-title">Browse Categories</h3>
+                    </div>
+                    <div class="col-md-3 col-sm-6 col-xs-12" ng-repeat="category in vm.topCategories">
+                        <div class="category-box border-{{$index+1}} wow fadeInUpQuick" data-wow-delay="0.6s">
+                            <div class="icon">
+                                <a ui-sref="item({category:category.id})"><i class="lnr lnr-laptop-phone color-{{$index+1}}"></i></a>
+                            </div>
+                            <div class="category-header">
+                                <a ui-sref="item({category:category.id})"><h4>{{category.name}}</h4></a>
+                            </div>
+                            <div class="category-content">
+                                <ul>
+                                    <li ng-repeat="subcat in vm.allCategories | filter: {parent_id: category.id} : true ">
+                                        <a ui-sref="item({category:subcat.id})">{{subcat.name}}</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Categories Homepage Section End -->
+
+        <!-- Featured Listings Start -->
+        <section class="featured-lis">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12 wow fadeIn" data-wow-delay="0.5s" style="-webkit-animation-name: none; -moz-animation-name: none; animation-name: none;-webkit-animation-delay: 0.5s; -moz-animation-delay: 0.5s; animation-delay: 0.5s;">
+                        <h3 class="section-title">Featured Items</h3>
+                        <div id="new-products" class="owl-carousel owl-theme" style="opacity: 1; display: block;">
+                            <div class="owl-wrapper-outer"><div class="owl-wrapper" style="width: 3760px; left: 0px; display: block; transition: all 800ms ease; transform: translate3d(-235px, 0px, 0px);">
+
+                                <div class="owl-item" style="width: 235px;" ng-repeat="item in vm.randomItems"><div class="item">
+                                    <div class="product-item">
+                                        <div class="carousel-thumb" style="max-height: 235px; height: 235px">
+                                            <img src="{{item.imageUrl}}" style="max-height: 200px;" alt="">
+                                            <div class="overlay">
+                                                <a ui-sref="item-detail({id:item.id})"><i class="fa fa-link"></i></a>
+                                            </div>
+                                        </div>
+                                        <a ui-sref="item-detail({id:item.id})" class="item-name">{{item.name}}</a>
+                                        <span class="price">{{item.rating | number : 2}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Featured Listings End -->
+
+    <!-- Counter Section Start -->
+    <section id="counter">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="counting wow fadeInDownQuick" data-wow-delay="2s">
+                        <div class="icon">
+                <span>
+                  <i class="lnr lnr-license"></i>
+                </span>
+                        </div>
+                        <div class="desc">
+                            <h3 class="counter">{{vm.itemsCount}}</h3>
+                            <p>Items</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="counting wow fadeInDownQuick" data-wow-delay=".5s">
+                        <div class="icon">
+                <span>
+                  <i class="lnr lnr-tag"></i>
+                </span>
+                        </div>
+                        <div class="desc">
+                            <h3 class="counter">{{vm.reviewsCount}}</h3>
+                            <p>Reviews</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="counting wow fadeInDownQuick" data-wow-delay="1.5s">
+                        <div class="icon">
+                <span>
+                  <i class="lnr lnr-users"></i>
+                </span>
+                        </div>
+                        <div class="desc">
+                            <h3 class="counter">{{vm.membersCount}}</h3>
+                            <p>Members</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Counter Section End -->
+</div>
